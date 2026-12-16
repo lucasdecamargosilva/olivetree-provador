@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Olive Tree: instalar o provador virtual</title>
+<style>
+:root{--t:#1c1826;--s:#5d586a;--l:#e6e3ec;--r:#630ed4;--f:#f7f6f9}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--t);background:#fff}
+main{max-width:760px;margin:0 auto;padding:48px 20px 72px}
+.marca{font-weight:700;color:var(--r);font-size:15px}h1{font-size:32px;line-height:1.2;margin:8px 0 12px;letter-spacing:-.01em}h2{font-size:21px;margin:44px 0 10px}h3{font-size:16px;margin:24px 0 6px}
+p{margin:0 0 12px}.s{color:var(--s)}ul,ol{padding-left:22px;margin:0 0 12px}li{margin:6px 0}
+pre{background:#1c1826;color:#f3f0fa;border-radius:10px;padding:16px;overflow:auto;font:13.5px/1.55 ui-monospace,Menlo,monospace;margin:10px 0 4px}
+code{font:13.5px ui-monospace,Menlo,monospace;background:var(--f);border:1px solid var(--l);border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}pre code{background:none;border:0;padding:0;overflow-wrap:normal}
+button{font:600 13px inherit;font-size:13px;border:1px solid var(--l);background:#fff;border-radius:8px;padding:8px 14px;cursor:pointer;color:var(--t)}button:hover{border-color:var(--r);color:var(--r)}
+.t{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14.5px}th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--l);vertical-align:top}th{color:var(--s);font-weight:600}
+footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--l);color:var(--s);font-size:14.5px}a{color:var(--r)}
+</style></head><body><main>
+<div class="marca">Provou Levou</div>
+<h1>Olive Tree: instalar o provador virtual no site</h1>
+<p class="s">Para a equipe que cuida do site. É uma linha de código, sem API para integrar e sem chave para configurar.</p>
+
+<h2>1. Colar o script</h2>
+<p>Coloque esta linha no documento principal do site, antes de <code>&lt;/body&gt;</code>:</p>
+<pre><code id="c1">&lt;script src="https://lucasdecamargosilva.github.io/olivetree-provador/widget-olivetree.js" defer&gt;&lt;/script&gt;</code></pre>
+<button data-c="c1">Copiar</button>
+<h3>No projeto atual (React com TanStack)</h3>
+<p>O lugar é a rota raiz, normalmente <code>src/routes/__root.tsx</code>, depois de <code>&lt;Scripts /&gt;</code>:</p>
+<pre><code id="c2">&lt;body&gt;
+  {children}
+  &lt;Scripts /&gt;
+  &lt;script
+    src="https://lucasdecamargosilva.github.io/olivetree-provador/widget-olivetree.js"
+    defer
+  /&gt;
+&lt;/body&gt;</code></pre>
+<button data-c="c2">Copiar</button>
+<p style="margin-top:12px">Publique o site. O script carrega em todas as páginas, mas só age em <code>/produto/...</code>.</p>
+
+<h2>2. Conferir</h2>
+<p>Abra um produto, por exemplo <code>/produto/co-0037-mada</code>:</p>
+<ol>
+<li>Aparece um selo "Provador Virtual" no canto da foto.</li>
+<li>O botão "Provador virtual", abaixo de "Adicionar à sacola", abre o provador ali mesmo, sem ir para <code>/provador</code>.</li>
+<li>Coloque o WhatsApp, envie uma foto do rosto e toque em "Provar óculos". A imagem fica pronta em cerca de 30 segundos.</li>
+<li>No resultado, "Comprar" fecha o provador e coloca o produto na sacola.</li>
+<li>Vá para outro produto sem recarregar a página e abra o provador: ele começa limpo, com o produto novo.</li>
+</ol>
+<p class="s">Cada prova feita no teste conta no plano da loja e chega no grupo de WhatsApp dela. Uma ou duas bastam.</p>
+
+<h2>3. Marcações opcionais</h2>
+<p>O script já encontra os elementos da página como ela está hoje. Se o layout mudar, estas marcações garantem que ele continue encontrando:</p>
+<div class="t"><table><thead><tr><th>Atributo</th><th>Onde colocar</th></tr></thead><tbody>
+<tr><td><code>data-provou-foto</code></td><td>Na foto principal do produto, ou no elemento que a envolve</td></tr>
+<tr><td><code>data-provou-botao</code></td><td>No botão que deve abrir o provador</td></tr>
+<tr><td><code>data-provou-nome</code></td><td>No nome do produto</td></tr>
+<tr><td><code>data-provou-preco</code></td><td>No bloco com preço, Pix e parcelas</td></tr>
+<tr><td><code>data-provou-comprar</code></td><td>No botão "Adicionar à sacola"</td></tr>
+</tbody></table></div>
+<pre><code>&lt;button data-provou-botao&gt;Provador virtual&lt;/button&gt;</code></pre>
+
+<h2>O que o script faz</h2>
+<ul>
+<li>Lê da página o nome, o preço e as fotos do produto (a principal e as miniaturas, até 4).</li>
+<li>Usa o plano que a loja já tem: o mesmo limite de 5 provas por dia por cliente e o mesmo grupo de WhatsApp do catálogo.</li>
+<li>Em produto de tamanho "Único", escolhe o tamanho sozinho ao comprar. Com mais de um tamanho, a cliente escolhe na página.</li>
+</ul>
+
+<h2>Detalhes técnicos</h2>
+<ul>
+<li><b>Fotos:</b> precisam aceitar leitura de outros domínios (CORS). O armazenamento usado hoje já aceita.</li>
+<li><b>Endereço do produto:</b> precisa continuar como <code>/produto/&lt;nome&gt;</code>. Se for mudar, avise a gente antes.</li>
+<li><b>Domínio:</b> pode trocar o domínio do site sem mexer em nada.</li>
+<li><b>Atualizações:</b> são publicadas por nós no mesmo endereço. Não copie o arquivo para dentro do projeto.</li>
+<li><b>CSP:</b> o site não usa hoje. Se passar a usar, libere:
+<ul>
+<li><code>script-src</code>: <code>lucasdecamargosilva.github.io</code>, <code>unpkg.com</code>, <code>cdn.jsdelivr.net</code>, e <code>'wasm-unsafe-eval'</code></li>
+<li><code>connect-src</code>: <code>n8n.segredosdodrop.com</code>, <code>quantic-supabase.k5jwra.easypanel.host</code>, <code>cdn.jsdelivr.net</code>, <code>storage.googleapis.com</code> e o armazenamento das fotos</li>
+<li><code>img-src</code>: <code>blob:</code>, <code>data:</code>, <code>provoulevou.com.br</code>, <code>cdn.shopify.com</code></li>
+<li><code>style-src</code>: <code>'unsafe-inline'</code>, <code>unpkg.com</code>; <code>font-src</code>: <code>unpkg.com</code></li>
+</ul></li>
+<li><b>Para desligar:</b> remova a linha do script. O botão volta a abrir <code>/provador</code>.</li>
+</ul>
+
+<footer>Dúvidas na instalação: WhatsApp <a href="https://wa.me/5511938034714">+55 11 93803-4714</a>. Quando publicarem, avisem que a gente confere também.</footer>
+</main><script>document.querySelectorAll('[data-c]').forEach(function(b){b.onclick=function(){navigator.clipboard.writeText(document.getElementById(b.dataset.c).textContent).then(function(){b.textContent='Copiado';setTimeout(function(){b.textContent='Copiar'},1800)})}})</script></body></html>
