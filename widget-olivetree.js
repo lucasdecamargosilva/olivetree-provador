@@ -226,6 +226,7 @@ setInterval(function(){var el=document.getElementById('q-step-error');if(!el)ret
 
 
     const styles = `
+.q-btn-black:not(:disabled),#q-btn-buy-now.q-btn-buy-now{background:#4C1626 !important;border-color:#4C1626 !important;color:#fff !important}.q-btn-trigger-ia{top:14px !important;right:14px !important}
 /* PL: borda arredondada do modal */@media(min-width:768px){.q-card-ia,.q-card,#q-card-ia,#q-card,.q-modal-card{border-radius:16px !important;overflow:hidden;}}
         /* ── Fontes ── */
 
